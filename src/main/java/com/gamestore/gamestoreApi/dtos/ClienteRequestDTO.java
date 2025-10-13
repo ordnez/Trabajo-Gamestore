@@ -1,5 +1,6 @@
 package com.gamestore.gamestoreApi.dtos;
 
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
@@ -21,4 +22,7 @@ public class ClienteRequestDTO {
 
     @NotBlank(message = "El teléfono no puede estar vacío.")
     private String telefono;
+
+    @NotNull(message = "el ID del tipo de descuento es obligatorio.")
+    private Integer id_tipo_descuento;
 }

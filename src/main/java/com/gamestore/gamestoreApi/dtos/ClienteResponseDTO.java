@@ -10,4 +10,5 @@ public class ClienteResponseDTO {
     private String documento;
     private String correo;
     private String telefono;
+    private String tipoDescuentoNombre;
 }

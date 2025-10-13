@@ -8,27 +8,37 @@ import org.springframework.stereotype.Service;
 import com.gamestore.gamestoreApi.dtos.ClienteRequestDTO;
 import com.gamestore.gamestoreApi.dtos.ClienteResponseDTO;
 import com.gamestore.gamestoreApi.entities.Cliente;
+import com.gamestore.gamestoreApi.entities.TipoDescuento;
 import com.gamestore.gamestoreApi.exceptions.ResourceNotFoundException;
 import com.gamestore.gamestoreApi.repositories.ClienteRepository;
+import com.gamestore.gamestoreApi.repositories.TipoDescuentoRepository;
 
 @Service // indica la lógica del negocio
 public class ClienteServices {
     
     private final ClienteRepository clienteRepository;
+    private final TipoDescuentoRepository tipoDescuentoRepository;
 
     // Inyección de dependencias por constructor
-    public ClienteServices(ClienteRepository clienteRepository){
+    public ClienteServices(ClienteRepository clienteRepository, TipoDescuentoRepository tipoDescuentoRepository) {
         this.clienteRepository = clienteRepository;
+        this.tipoDescuentoRepository = tipoDescuentoRepository;
     }
 
     // Crear un nuevo cliente
     public ClienteResponseDTO CrearCliente(ClienteRequestDTO clienteRequestDTO){
+        TipoDescuento tipoDescuento = tipoDescuentoRepository.findById(clienteRequestDTO.getId_tipo_descuento())
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "tipo de descuento no encontrado con el ID:" + clienteRequestDTO.getId_tipo_descuento()));
+
         Cliente nuevoCliente = new Cliente();
         nuevoCliente.setNombre(clienteRequestDTO.getNombre());
         nuevoCliente.setApellido(clienteRequestDTO.getApellido());
         nuevoCliente.setDocumento(clienteRequestDTO.getDocumento());
         nuevoCliente.setCorreo(clienteRequestDTO.getCorreo());
         nuevoCliente.setTelefono(clienteRequestDTO.getTelefono());
+        // asignar entidad relacionada
+        nuevoCliente.setTipoDescuento(tipoDescuento);
 
         Cliente clienteGuardado = clienteRepository.save(nuevoCliente);
 
@@ -52,7 +62,9 @@ public class ClienteServices {
         dto.setDocumento(cliente.getDocumento());
         dto.setCorreo(cliente.getCorreo());
         dto.setTelefono(cliente.getTelefono());
-
+        //asignamos el nombre del descuento de la entidad relacionada
+        dto.setTipoDescuentoNombre(cliente.getTipoDescuento().getNombre_descuento());
+        
         return dto;
     }
 
@@ -61,11 +73,18 @@ public class ClienteServices {
         Cliente clienteExistente = clienteRepository.findById(id)
         .orElseThrow(() -> new ResourceNotFoundException("Cliente no encontrado con el ID: " + id));
 
+        // ✅ Se agrega la carga del tipo de descuento
+        TipoDescuento tipoDescuento = tipoDescuentoRepository.findById(clienteRequestDTO.getId_tipo_descuento())
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Tipo de descuento no encontrado con el ID: " + clienteRequestDTO.getId_tipo_descuento()));
+
         clienteExistente.setNombre(clienteRequestDTO.getNombre());
         clienteExistente.setApellido(clienteRequestDTO.getApellido());
         clienteExistente.setDocumento(clienteRequestDTO.getDocumento());
         clienteExistente.setCorreo(clienteRequestDTO.getCorreo());
         clienteExistente.setTelefono(clienteRequestDTO.getTelefono());
+        // ✅ se asigna el tipoDescuento actualizado
+        clienteExistente.setTipoDescuento(tipoDescuento);
 
         Cliente clienteActualizado = clienteRepository.save(clienteExistente);
 
