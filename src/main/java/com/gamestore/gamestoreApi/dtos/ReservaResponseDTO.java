@@ -11,4 +11,10 @@ public class ReservaResponseDTO {
     private LocalDateTime fecha_final;
     private Integer horas_jugadas;
     private Float valor_final;
+
+    // Relaciones
+    private String nombre_cliente;
+    private String nombre_empleado;
+    private String titulo_videojuego;
+    private String nombre_consola;
 }

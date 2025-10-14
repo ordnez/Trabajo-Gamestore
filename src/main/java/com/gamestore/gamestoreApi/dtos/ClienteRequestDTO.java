@@ -25,4 +25,7 @@ public class ClienteRequestDTO {
 
     @NotNull(message = "el ID del tipo de descuento es obligatorio.")
     private Integer id_tipo_descuento;
+
+    @NotNull(message = "el ID del tipo de membresia es obligatorio.")
+    private Integer id_membresia;
 }

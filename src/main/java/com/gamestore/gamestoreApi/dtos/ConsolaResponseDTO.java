@@ -8,4 +8,7 @@ public class ConsolaResponseDTO {
     private String tipo;
     private String modelo;
     private String estado;
+
+    // Nombre de la sede asociada
+    private String nombre_sede;
 }

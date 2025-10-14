@@ -19,4 +19,17 @@ public class ReservaRequestDTO {
 
     @NotNull(message = "El valor final es obligatorio.")
     private Float valor_final;
+
+    //  Relaciones 
+    @NotNull(message = "El ID del cliente es obligatorio.")
+    private Integer id_cliente;
+
+    @NotNull(message = "El ID del empleado es obligatorio.")
+    private Integer id_empleado;
+
+    @NotNull(message = "El ID del videojuego es obligatorio.")
+    private Integer id_videojuego;
+
+    @NotNull(message = "El ID de la consola es obligatorio.")
+    private Integer id_consola;
 }

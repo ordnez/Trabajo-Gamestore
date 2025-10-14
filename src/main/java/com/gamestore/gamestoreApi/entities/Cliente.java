@@ -25,5 +25,9 @@ public class Cliente {
     @JoinColumn(name = "id_tipo_descuento", nullable = false)
     private TipoDescuento tipoDescuento;
 
+    @ManyToOne
+    @JoinColumn(name = "id_membresia", nullable = false)
+    private Membresia membresia;
+
 }
 

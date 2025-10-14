@@ -11,4 +11,5 @@ public class ClienteResponseDTO {
     private String correo;
     private String telefono;
     private String tipoDescuentoNombre;
+    private String membresiaTipo;
 }
